@@ -1,33 +1,38 @@
 from os.path import exists
 
-def main():
-    file_name = input("Enter the file name to open or create: ")
-    try:
-        if exists(file_name):
-            with open(file_name, "r") as file:
-                content = file.read()
-                print(content)
-        with open(file_name, "w") as file:
-            pass
-    except OSError:
-        print(f"{file_name} could not be opened.")
-        return
+def read_file(filename):
+    with open(filename, "r") as file:
+        return file.read()
 
+def write_file(filename, content):
+    with open(filename, "w") as file:
+        file.write(content)
+
+def get_user_input():
     print("\nEnter your text (type SAVE on a new line to save and exit): ")
 
-    content = []
+    lines = []
     while True:
         line = input()
         if line == "SAVE":
             break
-        content.append(line)
+        lines.append(line)
 
+    return "\n".join(lines)
+
+def main():
+    file_name = input("Enter the file name to open or create: ")
     try:
-        with open(file_name, "w") as file:
-            file.write("\n".join(content))
-            print(f"{file_name} saved.")
+        if exists(file_name):
+            print(read_file(file_name))
+        else:
+            write_file(file_name, content="")
+
+        content = get_user_input()
+        write_file(file_name, content)
+        print(f"{file_name} saved.")
     except OSError:
-        print(f"{file_name} could not be saved.")
+        print(f"{file_name} could not be opened.")
 
 
 if __name__ == "__main__":
